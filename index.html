@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>四季冷门自然旅行攻略</title>
+    <meta
+      name="description"
+      content="按中国四季推荐低人气、自然环境好、开发度较低且普通游客可安全到达的旅行目的地。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="返回首页">四季冷门自然旅行</a>
+      <nav class="top-nav" aria-label="主导航">
+        <a href="#spots">景点</a>
+        <a href="#criteria">筛选标准</a>
+        <a href="#safety">安全规则</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow">中国小众自然目的地</p>
+          <h1 id="hero-title">四季冷门自然旅行攻略</h1>
+          <p class="hero-copy">
+            避开高人气景区，按春夏秋冬找到更安静、更自然、普通游客也能安全抵达的旅行选择。
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#spots">查看四季推荐</a>
+            <a class="secondary-action" href="#criteria">了解筛选标准</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="overview" aria-label="网站概览">
+        <div class="overview-item">
+          <span class="metric">12</span>
+          <span>个首版目的地</span>
+        </div>
+        <div class="overview-item">
+          <span class="metric">4</span>
+          <span>个季节主题</span>
+        </div>
+        <div class="overview-item">
+          <span class="metric">0</span>
+          <span>无人区和未开放路线</span>
+        </div>
+      </section>
+
+      <section class="section intro" id="criteria">
+        <div class="section-heading">
+          <p class="eyebrow">筛选标准</p>
+          <h2>自然优先，安全可控</h2>
+        </div>
+        <div class="criteria-grid">
+          <article>
+            <h3>自然环境好</h3>
+            <p>以山林、草原、湖泊、峡谷、湿地、海岸、雪景、彩林等自然景观为主。</p>
+          </article>
+          <article>
+            <h3>人气相对少</h3>
+            <p>避开全国性高热度景区和强网红打卡地，优先选择游客密度较低的目的地。</p>
+          </article>
+          <article>
+            <h3>开发度较低</h3>
+            <p>保留较多自然风貌，商业配套不过度密集，旅行体验更安静。</p>
+          </article>
+          <article>
+            <h3>普通游客可达</h3>
+            <p>允许常规自驾、公共交通换乘、景区接驳、短距离步行，不要求专业户外能力。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section spots-section" id="spots">
+        <div class="section-heading">
+          <p class="eyebrow">四季攻略</p>
+          <h2>每个季节 3 个低人气自然景点</h2>
+        </div>
+
+        <div class="toolbar" aria-label="景点筛选">
+          <div class="season-tabs" role="tablist" aria-label="按季节筛选">
+            <button class="tab is-active" type="button" data-season="all">全部</button>
+            <button class="tab" type="button" data-season="春季">春季</button>
+            <button class="tab" type="button" data-season="夏季">夏季</button>
+            <button class="tab" type="button" data-season="秋季">秋季</button>
+            <button class="tab" type="button" data-season="冬季">冬季</button>
+          </div>
+          <label class="search-label">
+            <span>搜索</span>
+            <input id="spotSearch" type="search" placeholder="景点、省份、看点" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="spot-grid" id="spotGrid" aria-live="polite"></div>
+        <p class="empty-state" id="emptyState" hidden>没有匹配的景点。</p>
+      </section>
+
+      <section class="section safety" id="safety">
+        <div class="section-heading">
+          <p class="eyebrow">安全规则</p>
+          <h2>上线前必须复核实时信息</h2>
+        </div>
+        <div class="safety-list">
+          <p>所有攻略只推荐正式开放区域，不引导进入无人区、未开放线路或保护区核心区域。</p>
+          <p>峡谷、溪流、瀑布类目的地需要提示暴雨、水位上涨、湿滑和落石风险。</p>
+          <p>高原目的地需要提示高反、温差和长途交通疲劳；冬季目的地需要提示防寒和冰雪路面。</p>
+          <p>每季度复核开放状态、交通方式、门票预约、天气风险和当地管理要求。</p>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="spot-dialog" id="spotDialog" aria-labelledby="dialogTitle">
+      <button class="dialog-close" type="button" aria-label="关闭详情">×</button>
+      <img id="dialogImage" alt="" />
+      <div class="dialog-body">
+        <p class="eyebrow" id="dialogSeason"></p>
+        <h2 id="dialogTitle"></h2>
+        <p class="dialog-location" id="dialogLocation"></p>
+        <dl class="detail-list" id="dialogDetails"></dl>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <p>内容定位：低人气、自然环境好、开发度较低、普通游客安全可达。</p>
+      <p>出行前请复核天气、道路、景区开放公告和当地管理要求。</p>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
